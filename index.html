@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>American Coptic Community app</title>
+<meta name="claude:search" content="Clickable mobile app prototype for a community classifieds marketplace in New York and New Jersey. Browse apartments and houses for rent or sale, jobs and businesses for sale, apply to a job with a resume that opens a chat with the employer, message owners, post a free or featured ad, and buy banner ads. Works in English and Arabic, shown in a phone frame with a list of screens beside it, full screen on a phone. Navy, red and gold flat design with row houses and a city skyline.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;scrollbar-width:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#DDE5F0;color:#10203A;font:16px/1.45 'IBM Plex Sans Arabic',system-ui,sans-serif}
+a{color:#14315C;text-decoration:none}
+button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid #F2B632;outline-offset:2px}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:56px;padding:28px}
+.side{width:270px}
+.side h1{font:800 27px/1.2 Alexandria,sans-serif;margin:14px 0 6px}
+.side p{margin:0 0 16px;color:#33435E}
+.side a{display:block;padding:9px 14px;border-radius:12px;font-weight:600;color:#10203A}
+.side a:hover{background:#C9D6E8}.side a[aria-current]{background:#14315C;color:#fff}
+.side svg{width:64px!important;height:64px!important}
+.phone{flex:none;width:414px;height:868px;padding:12px;border-radius:56px;background:#10203A}
+#scr{width:100%;height:100%;border-radius:44px;overflow:hidden;position:relative;background:#EDF1F6}
+#scr>div{position:absolute;inset:0}
+.go>div{animation:go .26s cubic-bezier(.2,.8,.2,1)}
+.bk>div{animation:bk .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes go{from{transform:translateX(40px);opacity:.3}}
+@keyframes bk{from{transform:translateX(-40px);opacity:.3}}
+#scr button:active,#scr a:active{opacity:.75}
+[dir=rtl] *{letter-spacing:0!important}
+[dir=rtl] h1,[dir=rtl] h2{line-height:1.4!important}
+[dir=rtl] svg:has(path[d^="M15 5l-7"]),[dir=rtl] svg:has(path[d^="m9 5 7"]),[dir=rtl] svg:has(path[d^="M4 12 20 4"]){transform:scaleX(-1)}
+@media(max-width:760px){.side{display:none}.wrap{padding:0;display:block;min-height:0}.phone{width:100%;height:100vh;height:100dvh;padding:0;border-radius:0}#scr{border-radius:0}}
+@media(max-height:760px) and (max-width:760px){#scr[data-s=Welcome] svg[role=img]{width:84px!important;height:84px!important}#scr[data-s=Welcome] [style*="top: 70px"]{top:30px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side"><svg role="img" aria-label="American Coptic Community logo" viewBox="0 0 64 64" style="width: 44px; height: 44px; flex: none"><circle cx="32" cy="32" r="32" fill="#F2B632"></circle><path d="M12 50V27h11v23zM41 50V22h11v28z" fill="#B5302A"></path><path d="M16 31h3v4h-3zM16 39h3v4h-3zM45 27h3v4h-3zM45 35h3v4h-3z" fill="#FFDF93"></path><path d="M18 50V33l14-15 14 15v17z" fill="#0F2850"></path><path d="M28 50V40a4 4 0 0 1 8 0v10z" fill="#F2B632"></path><path d="M10 50h44v3H10z" fill="#0F2850"></path></svg><h1>American Coptic Community</h1><p>App prototype with sample listings. Tap through the phone or jump to a screen.</p><nav id="list" aria-label="Screens"></nav></aside>
+<div class="phone"><div id="scr"></div></div>
+</div>
+<template id="t-Welcome">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<div style="position: absolute; inset: 0; background: #0F2850; color: #FFFFFF; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 390 170" preserveAspectRatio="xMidYMax slice" style="position: absolute; left: 0; bottom: 226px; width: 100%; height: 170px; display: block"><g fill="#1B3D70"><path d="M212 170V96h22V74h18v22h8V56h10V40h6V56h10v114z"></path><path d="M296 170V88h26V62h20v26h12V104h36v66z"></path></g>
+<g fill="none" stroke="#3B6299" stroke-width="2"><path d="M0 132 Q64 128 128 74 Q196 150 264 74 Q326 128 390 132"></path><path d="M0 142H390"></path><path d="M148 92v50M168 105v37M188 112v30M208 112v30M228 103v39M246 90v52M108 90v52M88 104v38M68 114v28M284 90v52M304 104v38M324 114v28M344 122v20M364 128v14" stroke-width="1"></path></g>
+<g fill="#2B5087"><path d="M121 170V70h14v100zM257 170V70h14v100z"></path></g>
+<g fill="#081A38"><path d="M0 170V146H390V170z"></path></g><path d="M8 64h34v82h-34z" fill="#B5302A"></path><path d="M6 59h38v6h-38z" fill="#7E1D18"></path><path d="M15 74h8v13h-8z" fill="#F2B632"></path><path d="M27 74h8v13h-8z" fill="#F2B632"></path><path d="M15 96h8v13h-8z" fill="#F2B632"></path><path d="M27 96h8v13h-8z" fill="#F2B632"></path><path d="M20.0 146v-19h10v19z" fill="#7E1D18"></path><path d="M42 78h34v68h-34z" fill="#FFFFFF"></path><path d="M40 73h38v6h-38z" fill="#8FA8CB"></path><path d="M49 88h8v13h-8z" fill="#14315C"></path><path d="M61 88h8v13h-8z" fill="#14315C"></path><path d="M54.0 146v-19h10v19z" fill="#8FA8CB"></path><path d="M76 70h34v76h-34z" fill="#F2B632"></path><path d="M74 65h38v6h-38z" fill="#B87A12"></path><path d="M83 80h8v13h-8z" fill="#14315C"></path><path d="M95 80h8v13h-8z" fill="#14315C"></path><path d="M88.0 146v-19h10v19z" fill="#B87A12"></path><g fill="#F2B632"><path d="M304 98h4v6h-4zM314 98h4v6h-4zM304 114h4v6h-4zM332 74h4v6h-4zM222 106h4v6h-4zM242 86h4v6h-4zM276 66h4v6h-4zM364 116h4v6h-4zM374 116h4v6h-4z"></path></g></svg>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 227px; background: #081A38; padding: 26px 24px 0; display: flex; flex-direction: column; gap: 12px">
+<a data-lang="en" href="Main.dc.html" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; background: #F2B632; color: #10203A">Continue in English</a>
+<a data-lang="ar" href="Main.dc.html" lang="ar" dir="rtl" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; background: #234677">الدخول بالعربية</a>
+<p style="margin: 6px 0 0; text-align: center; font-size: 14px; color: #C4D3E8">Open to everyone. Demo with sample listings.</p>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 70px; padding: 0 28px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<svg role="img" aria-label="American Coptic Community logo" viewBox="0 0 64 64" style="width: 132px; height: 132px; flex: none"><circle cx="32" cy="32" r="32" fill="#F2B632"></circle><path d="M12 50V27h11v23zM41 50V22h11v28z" fill="#B5302A"></path><path d="M16 31h3v4h-3zM16 39h3v4h-3zM45 27h3v4h-3zM45 35h3v4h-3z" fill="#FFDF93"></path><path d="M18 50V33l14-15 14 15v17z" fill="#0F2850"></path><path d="M28 50V40a4 4 0 0 1 8 0v10z" fill="#F2B632"></path><path d="M10 50h44v3H10z" fill="#0F2850"></path></svg>
+<h1 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; font-size: 31px; margin-top: 24px">American Coptic Community</h1>
+<p style="margin: 8px 0 0; font-size: 17px; color: #F2B632; font-weight: 600">New York and New Jersey</p>
+<p style="margin: 18px 0 0; font-size: 17px; color: #DCE6F3">Homes, jobs and businesses, posted by your neighbors.</p>
+</div></div>
+
+</div>
+</template>
+<template id="t-Main">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<main style="position: absolute; inset: 0 0 84px 0; overflow-y: auto; overflow-x: hidden">
+<section style="position: relative; height: 366px; background: #0F2850; color: #FFFFFF; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 390 170" preserveAspectRatio="xMidYMax slice" style="position: absolute; left: 0; bottom: -24px; width: 100%; height: 170px; display: block"><g fill="#1B3D70"><path d="M212 170V96h22V74h18v22h8V56h10V40h6V56h10v114z"></path><path d="M296 170V88h26V62h20v26h12V104h36v66z"></path></g>
+<g fill="none" stroke="#3B6299" stroke-width="2"><path d="M0 132 Q64 128 128 74 Q196 150 264 74 Q326 128 390 132"></path><path d="M0 142H390"></path><path d="M148 92v50M168 105v37M188 112v30M208 112v30M228 103v39M246 90v52M108 90v52M88 104v38M68 114v28M284 90v52M304 104v38M324 114v28M344 122v20M364 128v14" stroke-width="1"></path></g>
+<g fill="#2B5087"><path d="M121 170V70h14v100zM257 170V70h14v100z"></path></g>
+<g fill="#081A38"><path d="M0 170V146H390V170z"></path></g><path d="M8 64h34v82h-34z" fill="#B5302A"></path><path d="M6 59h38v6h-38z" fill="#7E1D18"></path><path d="M15 74h8v13h-8z" fill="#F2B632"></path><path d="M27 74h8v13h-8z" fill="#F2B632"></path><path d="M15 96h8v13h-8z" fill="#F2B632"></path><path d="M27 96h8v13h-8z" fill="#F2B632"></path><path d="M20.0 146v-19h10v19z" fill="#7E1D18"></path><path d="M42 78h34v68h-34z" fill="#FFFFFF"></path><path d="M40 73h38v6h-38z" fill="#8FA8CB"></path><path d="M49 88h8v13h-8z" fill="#14315C"></path><path d="M61 88h8v13h-8z" fill="#14315C"></path><path d="M54.0 146v-19h10v19z" fill="#8FA8CB"></path><path d="M76 70h34v76h-34z" fill="#F2B632"></path><path d="M74 65h38v6h-38z" fill="#B87A12"></path><path d="M83 80h8v13h-8z" fill="#14315C"></path><path d="M95 80h8v13h-8z" fill="#14315C"></path><path d="M88.0 146v-19h10v19z" fill="#B87A12"></path><g fill="#F2B632"><path d="M304 98h4v6h-4zM314 98h4v6h-4zM304 114h4v6h-4zM332 74h4v6h-4zM222 106h4v6h-4zM242 86h4v6h-4zM276 66h4v6h-4zM364 116h4v6h-4zM374 116h4v6h-4z"></path></g></svg>
+<div style="position: relative; padding: 48px 20px 0">
+<header style="display: flex; align-items: center; gap: 10px"><svg role="img" aria-label="American Coptic Community logo" viewBox="0 0 64 64" style="width: 44px; height: 44px; flex: none"><circle cx="32" cy="32" r="32" fill="#F2B632"></circle><path d="M12 50V27h11v23zM41 50V22h11v28z" fill="#B5302A"></path><path d="M16 31h3v4h-3zM16 39h3v4h-3zM45 27h3v4h-3zM45 35h3v4h-3z" fill="#FFDF93"></path><path d="M18 50V33l14-15 14 15v17z" fill="#0F2850"></path><path d="M28 50V40a4 4 0 0 1 8 0v10z" fill="#F2B632"></path><path d="M10 50h44v3H10z" fill="#0F2850"></path></svg>
+<div style="flex: 1; min-width: 0"><div style="font-family: Alexandria, sans-serif; font-weight: 700; font-size: 14px; line-height: 1.25">American Coptic Community</div><div style="font-size: 13px; color: #C4D3E8">New York and New Jersey</div></div>
+<a data-lang="toggle" href="Main.dc.html" lang="ar" aria-label="Switch to Arabic" style="width: 44px; height: 44px; border-radius: 22px; background: #234677; color: #FFFFFF; display: grid; place-items: center; font-weight: 700; font-size: 18px">ع</a></header>
+<h1 style="font-family: Alexandria, sans-serif; margin: 22px 0 0; font-weight: 800; font-size: 28px; line-height: 1.18; letter-spacing: -0.02em; ">Find a home, a job<br>or a business</h1>
+<a href="Homes.dc.html" style="display: flex; align-items: center; gap: 10px; height: 54px; margin-top: 16px; padding: 0 16px; border-radius: 16px; background: #FFFFFF; color: #4C5B73; font-size: 16px"><span style="color: #14315C; display: flex"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg></span>Search homes, jobs, businesses</a>
+</div></section>
+<nav aria-label="Categories" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 18px 16px 0">
+<a data-f="Rent" href="Homes.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; color: #10203A; text-align: center"><span style="width: 62px; height: 62px; border-radius: 18px; background: #14315C; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 21V3h14v18M3 21h18M9 7h.01M15 7h.01M9 11h.01M15 11h.01M10 21v-5h4v5"></path></svg></span>Rent</a>
+<a data-f="Buy" href="Homes.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; color: #10203A; text-align: center"><span style="width: 62px; height: 62px; border-radius: 18px; background: #F2B632; color: #10203A; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"></path></svg></span>Buy</a>
+<a href="Jobs.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; color: #10203A; text-align: center"><span style="width: 62px; height: 62px; border-radius: 18px; background: #1C6B4A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18M12 12v3"></path></svg></span>Jobs</a>
+<a href="Business.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; color: #10203A; text-align: center"><span style="width: 62px; height: 62px; border-radius: 18px; background: #B5302A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 10v11h16V10M3 4h18l1 6H2zM10 21v-6h4v6"></path></svg></span>Business</a>
+</nav>
+<section aria-label="Ads" style="padding: 20px 0 0"><div style="display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 20px"><a data-f="Services" href="Business.dc.html" style="flex: none; width: 306px; height: 126px; border-radius: 18px; background: #FFDF93; color: #10203A; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 16px; scroll-snap-align: center"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="display: inline-block; align-self: flex-start; padding: 1px 8px; border-radius: 6px; border: 1px solid #4C5B73; font-size: 12px; font-weight: 600; color: #33435E">Ad</span><strong style="font-family: Alexandria, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3">Find your next rental</strong><span style="font-size: 14px; color: #33435E">Realtor in Bayonne, NJ</span></span><svg aria-hidden="true" viewBox="0 0 96 96" width="88" height="88" style="flex: none; display: block"><circle cx="34" cy="34" r="22" fill="#B5302A"></circle><circle cx="34" cy="34" r="9" fill="#FFDF93"></circle><path d="m48 44 34 34-7 7-7-7-6 6-7-7 6-6-20-20z" fill="#B5302A"></path></svg></a><a data-f="Services" href="Business.dc.html" style="flex: none; width: 306px; height: 126px; border-radius: 18px; background: #CBD8EA; color: #10203A; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 16px; scroll-snap-align: center"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="display: inline-block; align-self: flex-start; padding: 1px 8px; border-radius: 6px; border: 1px solid #4C5B73; font-size: 12px; font-weight: 600; color: #33435E">Ad</span><strong style="font-family: Alexandria, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3">Moving this month?</strong><span style="font-size: 14px; color: #33435E">Movers in Jersey City, NJ</span></span><svg aria-hidden="true" viewBox="0 0 96 96" width="88" height="88" style="flex: none; display: block"><path d="M4 26h54v44H4z" fill="#14315C"></path><path d="M60 38h18l14 18v14H60z" fill="#B5302A"></path><path d="M66 44h10l9 12H66z" fill="#FFFFFF"></path><path d="M14 38h22v18H14z" fill="#F2B632"></path><path d="M25 38v18" stroke="#B87A12" stroke-width="3"></path><circle cx="22" cy="72" r="10" fill="#10203A"></circle><circle cx="74" cy="72" r="10" fill="#10203A"></circle><circle cx="22" cy="72" r="4" fill="#FFFFFF"></circle><circle cx="74" cy="72" r="4" fill="#FFFFFF"></circle></svg></a><a data-f="Services" href="Business.dc.html" style="flex: none; width: 306px; height: 126px; border-radius: 18px; background: #CFE8DC; color: #10203A; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 16px; scroll-snap-align: center"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="display: inline-block; align-self: flex-start; padding: 1px 8px; border-radius: 6px; border: 1px solid #4C5B73; font-size: 12px; font-weight: 600; color: #33435E">Ad</span><strong style="font-family: Alexandria, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3">Taxes done in Arabic</strong><span style="font-size: 14px; color: #33435E">Tax office in Staten Island</span></span><svg aria-hidden="true" viewBox="0 0 96 96" width="88" height="88" style="flex: none; display: block"><path d="M20 8h42l14 14v66H20z" fill="#FFFFFF"></path><path d="M62 8v14h14z" fill="#8FA8CB"></path><path d="M30 34h34M30 46h34M30 58h20" stroke="#14315C" stroke-width="4" stroke-linecap="round"></path><circle cx="66" cy="70" r="18" fill="#1C6B4A"></circle><path d="m58 70 6 6 11-12" fill="none" stroke="#FFFFFF" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div></section>
+<section style="padding: 20px 20px 28px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 700; font-size: 19px">Just posted</h2><a href="Homes.dc.html" style="font-weight: 600; font-size: 14px; padding: 12px 0">See all</a></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<a data-i="0" href="Listing.dc.html" style="display: flex; background: #FFFFFF; border-radius: 18px; overflow: hidden; color: #10203A"><span style="width: 104px; height: 104px; flex: none"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#BFD3EC"></path><path d="M0 104h120v16H0z" fill="#5E8F74"></path><path d="M32 18h56v88H32z" fill="#B5302A"></path><path d="M28 13h64v7H28z" fill="#7E1D18"></path><g fill="#FFDF93"><path d="M39 28h10v13H39z"></path><path d="M55 28h10v13H55z"></path><path d="M71 28h10v13H71z"></path><path d="M39 48h10v13H39z"></path><path d="M55 48h10v13H55z"></path><path d="M71 48h10v13H71z"></path><path d="M39 68h10v13H39z"></path><path d="M55 68h10v13H55z"></path><path d="M71 68h10v13H71z"></path></g><path d="M53 106V88h14v18z" fill="#14315C"></path><circle cx="16" cy="92" r="12" fill="#3F7A5B"></circle><path d="M15 96h3v12h-3z" fill="#5A3A1E"></path></svg></span><span style="flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 2px"><strong style="font-family: Alexandria, sans-serif; font-weight: 800; font-size: 17px">$2,400 a month</strong><span style="font-weight: 600; line-height: 1.3">2-bedroom apartment</span><span style="color: #4C5B73; font-size: 14px">Bayonne, NJ</span></span></a>
+<a href="Jobs.dc.html" style="display: flex; background: #FFFFFF; border-radius: 18px; overflow: hidden; color: #10203A"><span style="width: 104px; height: 104px; flex: none"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#FFE3A3"></path><path d="M0 104h120v16H0z" fill="#6C7E97"></path><path d="M20 46h80v60H20z" fill="#FFFFFF"></path><path d="M16 26h88l8 26H8z" fill="#1C6B4A"></path><path d="M34 26h17l-3 26H27zM69 26h17l7 26H72z" fill="#FFFFFF"></path><path d="M28 62h38v28H28z" fill="#8FB3DC"></path><path d="M74 62h18v44H74z" fill="#14315C"></path></svg></span><span style="flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 2px"><strong style="font-family: Alexandria, sans-serif; font-weight: 800; font-size: 17px">$19 an hour</strong><span style="font-weight: 600; line-height: 1.3">Cashier, evening shift</span><span style="color: #4C5B73; font-size: 14px">Jersey City, NJ</span></span></a>
+<a href="Business.dc.html" style="display: flex; background: #FFFFFF; border-radius: 18px; overflow: hidden; color: #10203A"><span style="width: 104px; height: 104px; flex: none"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#CBD8EA"></path><path d="M0 104h120v16H0z" fill="#6C7E97"></path><path d="M20 46h80v60H20z" fill="#FFFFFF"></path><path d="M16 26h88l8 26H8z" fill="#B5302A"></path><path d="M34 26h17l-3 26H27zM69 26h17l7 26H72z" fill="#FFFFFF"></path><path d="M28 62h38v28H28z" fill="#8FB3DC"></path><path d="M74 62h18v44H74z" fill="#14315C"></path></svg></span><span style="flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 2px"><strong style="font-family: Alexandria, sans-serif; font-weight: 800; font-size: 17px">$85,000</strong><span style="font-weight: 600; line-height: 1.3">Deli for sale</span><span style="color: #4C5B73; font-size: 14px">Staten Island, NY</span></span></a>
+</div></section></main>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-top: 1px solid #D5DDE8; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 6px 18px">
+<a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 700; color: #B5302A"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="Homes.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg>Browse</a>
+<a href="Post.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><span style="width: 40px; height: 30px; border-radius: 15px; background: #B5302A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg></span>Post</a>
+<a href="Inbox.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"></path></svg>Messages</a>
+<a href="Account.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21c0-5 4-7 8-7s8 2 8 7"></path></svg>Account</a>
+</nav>
+</div>
+</template>
+<template id="t-Homes">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<main style="position: absolute; inset: 0 0 84px 0; overflow-y: auto; overflow-x: hidden; padding: 52px 20px 28px">
+<nav aria-label="Sections" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 18px; background: #D5DFEC"><a href="Homes.dc.html" aria-current="page" style="height: 46px; display: grid; place-items: center; border-radius: 14px; font-weight: 700; font-size: 15px; background: #14315C; color: #FFFFFF">Homes</a><a href="Jobs.dc.html" style="height: 46px; display: grid; place-items: center; border-radius: 14px; font-weight: 700; font-size: 15px; background: #D5DFEC; color: #10203A">Jobs</a><a href="Business.dc.html" style="height: 46px; display: grid; place-items: center; border-radius: 14px; font-weight: 700; font-size: 15px; background: #D5DFEC; color: #10203A">Business</a></nav>
+<label style="display: flex; align-items: center; gap: 10px; height: 52px; margin-top: 12px; padding: 0 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #8A9BB5"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg><input type="search" aria-label="Search homes" placeholder="City or number of bedrooms" value="{{ q }}" onChange="{{ type }}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: #10203A"></label>
+<div style="display: flex; gap: 8px; overflow-x: auto; margin: 12px -20px 0; padding: 0 20px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer; flex: none; white-space: nowrap; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px">
+<sc-for list="{{ list }}" as="s" hint-placeholder-count="6"><article style="position: relative; background: #FFFFFF; border-radius: 18px; overflow: hidden">
+<a data-i="{{ s.i }}" href="Listing.dc.html" style="display: block; color: #10203A"><span style="display: block; height: 128px"><sc-if value="{{ s.apt }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#BFD3EC"></path><path d="M0 104h120v16H0z" fill="#5E8F74"></path><path d="M32 18h56v88H32z" fill="#B5302A"></path><path d="M28 13h64v7H28z" fill="#7E1D18"></path><g fill="#FFDF93"><path d="M39 28h10v13H39z"></path><path d="M55 28h10v13H55z"></path><path d="M71 28h10v13H71z"></path><path d="M39 48h10v13H39z"></path><path d="M55 48h10v13H55z"></path><path d="M71 48h10v13H71z"></path><path d="M39 68h10v13H39z"></path><path d="M55 68h10v13H55z"></path><path d="M71 68h10v13H71z"></path></g><path d="M53 106V88h14v18z" fill="#14315C"></path><circle cx="16" cy="92" r="12" fill="#3F7A5B"></circle><path d="M15 96h3v12h-3z" fill="#5A3A1E"></path></svg></sc-if><sc-if value="{{ s.house }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#FFE3A3"></path><path d="M0 100h120v20H0z" fill="#5E8F74"></path><path d="M24 54h72v50H24z" fill="#FFFFFF"></path><path d="M14 56 60 22l46 34z" fill="#14315C"></path><path d="M80 24h9v18h-9z" fill="#B5302A"></path><path d="M53 104V78h14v26z" fill="#B5302A"></path><path d="M32 64h14v14H32zM74 64h14v14H74zM54 42h12v10H54z" fill="#8FB3DC"></path><circle cx="104" cy="92" r="11" fill="#3F7A5B"></circle></svg></sc-if><sc-if value="{{ s.tower }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#CFE8DC"></path><path d="M10 46h30v62H10zM84 38h28v70H84z" fill="#9DB6D3"></path><path d="M38 14h44v94H38z" fill="#14315C"></path><g fill="#FFDF93"><path d="M44 22h8v8h-8z"></path><path d="M56 22h8v8h-8z"></path><path d="M68 22h8v8h-8z"></path><path d="M44 37h8v8h-8z"></path><path d="M56 37h8v8h-8z"></path><path d="M68 37h8v8h-8z"></path><path d="M44 52h8v8h-8z"></path><path d="M56 52h8v8h-8z"></path><path d="M68 52h8v8h-8z"></path><path d="M44 67h8v8h-8z"></path><path d="M56 67h8v8h-8z"></path><path d="M68 67h8v8h-8z"></path></g><path d="M0 106h120v14H0z" fill="#6C7E97"></path><path d="M53 106V86h14v20z" fill="#F2B632"></path></svg></sc-if></span>
+<span style="display: block; padding: 12px 12px 14px"><strong style="font-family: Alexandria, sans-serif; display: block; font-weight: 800; font-size: 16px">{{ s.price }}</strong><span style="display: block; font-weight: 600; line-height: 1.3; margin-top: 2px">{{ s.name }}</span><span style="display: block; color: #4C5B73; font-size: 14px; margin-top: 2px">{{ s.city }}</span></span></a><button type="button" aria-label="{{ s.aria }}" aria-pressed="{{ s.saved }}" onClick="{{ s.save }}" style="position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; color: #B5302A; display: grid; place-items: center; padding: 0; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="{{ s.fill }}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500A4 4 0 0 1 20 9c0 6-8 11-8 11z"></path></svg></button>
+<sc-if value="{{ s.feat }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 8px; top: 8px; padding: 3px 9px; border-radius: 8px; background: #F2B632; color: #10203A; font-size: 12px; font-weight: 700">Featured</span></sc-if></article></sc-for></div>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; color: #33435E">Nothing matches yet. Try another filter or word.</p></sc-if>
+</main>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-top: 1px solid #D5DDE8; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 6px 18px">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="Homes.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 700; color: #B5302A"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg>Browse</a>
+<a href="Post.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><span style="width: 40px; height: 30px; border-radius: 15px; background: #B5302A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg></span>Post</a>
+<a href="Inbox.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"></path></svg>Messages</a>
+<a href="Account.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21c0-5 4-7 8-7s8 2 8 7"></path></svg>Account</a>
+</nav>
+</div>
+</template>
+<template id="t-Listing">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<main style="position: absolute; inset: 0 0 104px 0; overflow-y: auto">
+<div style="position: relative; height: 270px; background: #BFD3EC"><sc-if value="{{ apt }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#BFD3EC"></path><path d="M0 104h120v16H0z" fill="#5E8F74"></path><path d="M32 18h56v88H32z" fill="#B5302A"></path><path d="M28 13h64v7H28z" fill="#7E1D18"></path><g fill="#FFDF93"><path d="M39 28h10v13H39z"></path><path d="M55 28h10v13H55z"></path><path d="M71 28h10v13H71z"></path><path d="M39 48h10v13H39z"></path><path d="M55 48h10v13H55z"></path><path d="M71 48h10v13H71z"></path><path d="M39 68h10v13H39z"></path><path d="M55 68h10v13H55z"></path><path d="M71 68h10v13H71z"></path></g><path d="M53 106V88h14v18z" fill="#14315C"></path><circle cx="16" cy="92" r="12" fill="#3F7A5B"></circle><path d="M15 96h3v12h-3z" fill="#5A3A1E"></path></svg></sc-if><sc-if value="{{ house }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#FFE3A3"></path><path d="M0 100h120v20H0z" fill="#5E8F74"></path><path d="M24 54h72v50H24z" fill="#FFFFFF"></path><path d="M14 56 60 22l46 34z" fill="#14315C"></path><path d="M80 24h9v18h-9z" fill="#B5302A"></path><path d="M53 104V78h14v26z" fill="#B5302A"></path><path d="M32 64h14v14H32zM74 64h14v14H74zM54 42h12v10H54z" fill="#8FB3DC"></path><circle cx="104" cy="92" r="11" fill="#3F7A5B"></circle></svg></sc-if><sc-if value="{{ tower }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#CFE8DC"></path><path d="M10 46h30v62H10zM84 38h28v70H84z" fill="#9DB6D3"></path><path d="M38 14h44v94H38z" fill="#14315C"></path><g fill="#FFDF93"><path d="M44 22h8v8h-8z"></path><path d="M56 22h8v8h-8z"></path><path d="M68 22h8v8h-8z"></path><path d="M44 37h8v8h-8z"></path><path d="M56 37h8v8h-8z"></path><path d="M68 37h8v8h-8z"></path><path d="M44 52h8v8h-8z"></path><path d="M56 52h8v8h-8z"></path><path d="M68 52h8v8h-8z"></path><path d="M44 67h8v8h-8z"></path><path d="M56 67h8v8h-8z"></path><path d="M68 67h8v8h-8z"></path></g><path d="M0 106h120v14H0z" fill="#6C7E97"></path><path d="M53 106V86h14v20z" fill="#F2B632"></path></svg></sc-if><div style="position: absolute; left: 20px; right: 20px; top: 48px; display: flex; justify-content: space-between"><a href="Homes.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; color: #14315C; display: grid; place-items: center; flex: none"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M15 5l-7 7 7 7"></path></svg></a><button type="button" aria-label="Save this home" aria-pressed="{{ saved }}" onClick="{{ save }}" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; color: #B5302A; display: grid; place-items: center; padding: 0; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="{{ fill }}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500A4 4 0 0 1 20 9c0 6-8 11-8 11z"></path></svg></button></div></div>
+<div style="padding: 20px">
+<div style="font-family: Alexandria, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.15">{{ price }}</div>
+<h1 style="font-family: Alexandria, sans-serif; margin: 6px 0 0; font-weight: 700; font-size: 18px">{{ name }}</h1>
+<div style="display: flex; gap: 6px; align-items: center; margin-top: 6px; color: #33435E"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM12 11v-2"></path></svg>{{ city }}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; text-align: center"><div style="background: #FFFFFF; border-radius: 14px; padding: 12px 4px"><strong style="font-family: Alexandria, sans-serif; font-size: 18px">{{ beds }}</strong><div style="font-size: 14px; color: #4C5B73">bedrooms</div></div><div style="background: #FFFFFF; border-radius: 14px; padding: 12px 4px"><strong style="font-family: Alexandria, sans-serif; font-size: 18px">{{ baths }}</strong><div style="font-size: 14px; color: #4C5B73">{{ bl }}</div></div><div style="background: #FFFFFF; border-radius: 14px; padding: 12px 4px"><strong style="font-family: Alexandria, sans-serif; font-size: 18px">{{ ev }}</strong><div style="font-size: 14px; color: #4C5B73">{{ el }}</div></div></div>
+<p style="margin: 18px 0 0; color: #33435E">{{ desc }}</p>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 18px; background: #FFFFFF; border-radius: 18px; padding: 14px 16px"><span aria-hidden="true" style="font-family: Alexandria, sans-serif; width: 46px; height: 46px; border-radius: 23px; background: #14315C; color: #FFFFFF; display: grid; place-items: center; font-weight: 700">{{ ini }}</span><div style="flex: 1"><strong style="font-size: 16px">{{ who }}</strong><div style="font-size: 14px; color: #4C5B73">Phone verified</div></div></div>
+<p style="margin: 14px 0 0; font-size: 14px; color: #33435E"><strong>Stay safe:</strong> see the place before you send any money.</p>
+</div></main>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: #FFFFFF; border-top: 1px solid #D5DDE8; padding: 16px 20px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><button type="button" onClick="{{ call }}" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; background: #E3EAF3; color: #14315C"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg>{{ phone }}</button><a data-talk="home" href="Chat.dc.html" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"></path></svg>Message</a></div>
+
+</div>
+</template>
+<template id="t-Jobs">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<main style="position: absolute; inset: 0 0 84px 0; overflow-y: auto; overflow-x: hidden; padding: 52px 20px 28px">
+<nav aria-label="Sections" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 18px; background: #D5DFEC"><a href="Homes.dc.html" style="height: 46px; display: grid; place-items: center; border-radius: 14px; font-weight: 700; font-size: 15px; background: #D5DFEC; color: #10203A">Homes</a><a href="Jobs.dc.html" aria-current="page" style="height: 46px; display: grid; place-items: center; border-radius: 14px; font-weight: 700; font-size: 15px; background: #14315C; color: #FFFFFF">Jobs</a><a href="Business.dc.html" style="height: 46px; display: grid; place-items: center; border-radius: 14px; font-weight: 700; font-size: 15px; background: #D5DFEC; color: #10203A">Business</a></nav>
+<label style="display: flex; align-items: center; gap: 10px; height: 52px; margin-top: 12px; padding: 0 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #8A9BB5"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg><input type="search" aria-label="Search jobs" placeholder="Driver, cashier, office" value="{{ q }}" onChange="{{ type }}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: #10203A"></label>
+<div style="display: flex; gap: 8px; overflow-x: auto; margin: 12px -20px 0; padding: 0 20px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer; flex: none; white-space: nowrap; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
+<sc-for list="{{ list }}" as="s" hint-placeholder-count="5"><article style="background: {{ s.card }}; border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 12px"><div style="flex: 1; min-width: 0"><sc-if value="{{ s.feat }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; padding: 1px 8px; border-radius: 6px; border: 1px solid #4C5B73; font-size: 12px; font-weight: 600; color: #33435E">Featured</span></sc-if><h2 style="font-family: Alexandria, sans-serif; margin: 2px 0 0; font-weight: 700; font-size: 16px; line-height: 1.3">{{ s.name }}</h2><div style="font-weight: 600; margin-top: 2px">{{ s.pay }}</div><div style="color: #33435E; font-size: 14px">{{ s.type }}, {{ s.city }}</div></div>
+<button type="button" aria-label="{{ s.aria }}" onClick="{{ s.apply }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: {{ s.bg }}; color: #FFFFFF; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; flex: none">{{ s.cta }}</button></article></sc-for></div>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; color: #33435E">Nothing matches yet. Try another filter or word.</p></sc-if>
+</main>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-top: 1px solid #D5DDE8; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 6px 18px">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="Homes.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 700; color: #B5302A"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg>Browse</a>
+<a href="Post.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><span style="width: 40px; height: 30px; border-radius: 15px; background: #B5302A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg></span>Post</a>
+<a href="Inbox.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"></path></svg>Messages</a>
+<a href="Account.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21c0-5 4-7 8-7s8 2 8 7"></path></svg>Account</a>
+</nav>
+</div>
+</template>
+<template id="t-Business">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<main style="position: absolute; inset: 0 0 84px 0; overflow-y: auto; overflow-x: hidden; padding: 52px 20px 28px">
+<nav aria-label="Sections" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 18px; background: #D5DFEC"><a href="Homes.dc.html" style="height: 46px; display: grid; place-items: center; border-radius: 14px; font-weight: 700; font-size: 15px; background: #D5DFEC; color: #10203A">Homes</a><a href="Jobs.dc.html" style="height: 46px; display: grid; place-items: center; border-radius: 14px; font-weight: 700; font-size: 15px; background: #D5DFEC; color: #10203A">Jobs</a><a href="Business.dc.html" aria-current="page" style="height: 46px; display: grid; place-items: center; border-radius: 14px; font-weight: 700; font-size: 15px; background: #14315C; color: #FFFFFF">Business</a></nav>
+<label style="display: flex; align-items: center; gap: 10px; height: 52px; margin-top: 12px; padding: 0 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #8A9BB5"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg><input type="search" aria-label="Search businesses" placeholder="Deli, salon, tax office" value="{{ q }}" onChange="{{ type }}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: #10203A"></label>
+<div style="display: flex; gap: 8px; overflow-x: auto; margin: 12px -20px 0; padding: 0 20px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer; flex: none; white-space: nowrap; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
+<sc-for list="{{ list }}" as="s" hint-placeholder-count="5"><article style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; align-items: center"><div style="width: 100px; height: 108px; flex: none"><sc-if value="{{ s.red }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#CBD8EA"></path><path d="M0 104h120v16H0z" fill="#6C7E97"></path><path d="M20 46h80v60H20z" fill="#FFFFFF"></path><path d="M16 26h88l8 26H8z" fill="#B5302A"></path><path d="M34 26h17l-3 26H27zM69 26h17l7 26H72z" fill="#FFFFFF"></path><path d="M28 62h38v28H28z" fill="#8FB3DC"></path><path d="M74 62h18v44H74z" fill="#14315C"></path></svg></sc-if><sc-if value="{{ s.green }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#FFE3A3"></path><path d="M0 104h120v16H0z" fill="#6C7E97"></path><path d="M20 46h80v60H20z" fill="#FFFFFF"></path><path d="M16 26h88l8 26H8z" fill="#1C6B4A"></path><path d="M34 26h17l-3 26H27zM69 26h17l7 26H72z" fill="#FFFFFF"></path><path d="M28 62h38v28H28z" fill="#8FB3DC"></path><path d="M74 62h18v44H74z" fill="#14315C"></path></svg></sc-if></div>
+<div style="flex: 1; min-width: 0; padding: 8px 6px 8px 14px"><h2 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 700; font-size: 16px; line-height: 1.3">{{ s.name }}</h2><div style="font-weight: 600; margin-top: 2px">{{ s.line }}</div><div style="color: #4C5B73; font-size: 14px">{{ s.city }}</div></div>
+<a data-talk="{{ s.key }}" href="Chat.dc.html" aria-label="{{ s.aria }}" style="width: 44px; height: 44px; margin-inline-end: 12px; border-radius: 22px; background: #E3EAF3; color: #14315C; display: grid; place-items: center; flex: none"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"></path></svg></a></article></sc-for></div>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; color: #33435E">Nothing matches yet. Try another filter or word.</p></sc-if>
+<a href="Advertise.dc.html" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 16px">Advertise your business</a>
+</main>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-top: 1px solid #D5DDE8; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 6px 18px">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="Homes.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 700; color: #B5302A"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg>Browse</a>
+<a href="Post.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><span style="width: 40px; height: 30px; border-radius: 15px; background: #B5302A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg></span>Post</a>
+<a href="Inbox.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"></path></svg>Messages</a>
+<a href="Account.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21c0-5 4-7 8-7s8 2 8 7"></path></svg>Account</a>
+</nav>
+</div>
+</template>
+<template id="t-Post">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<main style="position: absolute; inset: 0 0 84px 0; overflow-y: auto; overflow-x: hidden; padding: 52px 20px 28px">
+<sc-if value="{{ form }}" hint-placeholder-val="{{ true }}"><div>
+<h1 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">Post an ad</h1>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px"><sc-for list="{{ kinds }}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="height: 50px; border: 0; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button></sc-for></div>
+<label style="display: block; margin-top: 16px; font-weight: 600">Title<input type="text" value="{{ title }}" onChange="{{ setTitle }}" placeholder="{{ hint }}" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; border-radius: 14px; border: 1px solid #8A9BB5; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #10203A"></label>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px"><label style="font-weight: 600">{{ priceLabel }}<input type="text" inputmode="numeric" placeholder="$" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; border-radius: 14px; border: 1px solid #8A9BB5; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #10203A"></label><label style="font-weight: 600">City<input type="text" placeholder="Bayonne, NJ" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; border-radius: 14px; border: 1px solid #8A9BB5; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #10203A"></label></div>
+<button type="button" onClick="{{ addPhoto }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 76px; margin-top: 14px; border: 2px dashed #8A9BB5; border-radius: 16px; background: transparent; color: #14315C; font-family: inherit; font-weight: 700; font-size: 16px; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"></path></svg>{{ photos }}</button>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 0 16px; margin-top: 14px"><sc-for list="{{ plans }}" as="c" hint-placeholder-count="2"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 0; border: 0; border-bottom: 1px solid #E3EAF3; background: transparent; color: #10203A; font-family: inherit; text-align: start; cursor: pointer"><span style="width: 24px; height: 24px; border-radius: 12px; flex: none; border: {{ c.ring }}"></span><span style="flex: 1; font-size: 16px; font-weight: 600">{{ c.label }}<span style="display: block; font-size: 14px; font-weight: 400; color: #4C5B73">{{ c.sub }}</span></span><span style="font-size: 14px; font-weight: 600">{{ c.cost }}</span></button></sc-for></div>
+<button type="button" onClick="{{ send }}" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 16px">Post my ad</button>
+<p style="margin: 12px 0 0; font-size: 14px; color: #33435E">Every home and job here is open to everyone.</p>
+</div></sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div style="padding-top: 120px; text-align: center; display: flex; flex-direction: column; align-items: center"><span style="width: 84px; height: 84px; border-radius: 42px; background: #1C6B4A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m5 12 5 5 9-10"></path></svg></span><h2 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin-top: 22px">Ad sent</h2><p style="margin: 10px 0 24px; font-size: 16px; color: #33435E">We check every ad, then it goes live.</p><button type="button" onClick="{{ edit }}" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; background: #14315C">Post another ad</button><a href="Main.dc.html" style="display: grid; place-items: center; height: 54px; margin-top: 6px; font-weight: 700">Back to home</a></div></sc-if>
+</main>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-top: 1px solid #D5DDE8; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 6px 18px">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="Homes.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg>Browse</a>
+<a href="Post.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 700; color: #B5302A"><span style="width: 40px; height: 30px; border-radius: 15px; background: #B5302A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg></span>Post</a>
+<a href="Inbox.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"></path></svg>Messages</a>
+<a href="Account.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21c0-5 4-7 8-7s8 2 8 7"></path></svg>Account</a>
+</nav>
+</div>
+</template>
+<template id="t-Chat">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<header style="position: absolute; left: 0; right: 0; top: 0; height: 176px; background: #FFFFFF; border-bottom: 1px solid #D5DDE8; padding: 48px 20px 0">
+<div style="display: flex; align-items: center; gap: 12px"><a href="Listing.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #E3EAF3; color: #14315C; display: grid; place-items: center; flex: none"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 700; font-size: 20px">{{ who }}</h1></div>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 12px; color: #10203A"><span style="width: 56px; height: 56px; border-radius: 12px; overflow: hidden; flex: none"><sc-if value="{{ apt }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#BFD3EC"></path><path d="M0 104h120v16H0z" fill="#5E8F74"></path><path d="M32 18h56v88H32z" fill="#B5302A"></path><path d="M28 13h64v7H28z" fill="#7E1D18"></path><g fill="#FFDF93"><path d="M39 28h10v13H39z"></path><path d="M55 28h10v13H55z"></path><path d="M71 28h10v13H71z"></path><path d="M39 48h10v13H39z"></path><path d="M55 48h10v13H55z"></path><path d="M71 48h10v13H71z"></path><path d="M39 68h10v13H39z"></path><path d="M55 68h10v13H55z"></path><path d="M71 68h10v13H71z"></path></g><path d="M53 106V88h14v18z" fill="#14315C"></path><circle cx="16" cy="92" r="12" fill="#3F7A5B"></circle><path d="M15 96h3v12h-3z" fill="#5A3A1E"></path></svg></sc-if><sc-if value="{{ house }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#FFE3A3"></path><path d="M0 100h120v20H0z" fill="#5E8F74"></path><path d="M24 54h72v50H24z" fill="#FFFFFF"></path><path d="M14 56 60 22l46 34z" fill="#14315C"></path><path d="M80 24h9v18h-9z" fill="#B5302A"></path><path d="M53 104V78h14v26z" fill="#B5302A"></path><path d="M32 64h14v14H32zM74 64h14v14H74zM54 42h12v10H54z" fill="#8FB3DC"></path><circle cx="104" cy="92" r="11" fill="#3F7A5B"></circle></svg></sc-if><sc-if value="{{ tower }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#CFE8DC"></path><path d="M10 46h30v62H10zM84 38h28v70H84z" fill="#9DB6D3"></path><path d="M38 14h44v94H38z" fill="#14315C"></path><g fill="#FFDF93"><path d="M44 22h8v8h-8z"></path><path d="M56 22h8v8h-8z"></path><path d="M68 22h8v8h-8z"></path><path d="M44 37h8v8h-8z"></path><path d="M56 37h8v8h-8z"></path><path d="M68 37h8v8h-8z"></path><path d="M44 52h8v8h-8z"></path><path d="M56 52h8v8h-8z"></path><path d="M68 52h8v8h-8z"></path><path d="M44 67h8v8h-8z"></path><path d="M56 67h8v8h-8z"></path><path d="M68 67h8v8h-8z"></path></g><path d="M0 106h120v14H0z" fill="#6C7E97"></path><path d="M53 106V86h14v20z" fill="#F2B632"></path></svg></sc-if><sc-if value="{{ shop }}"><svg aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" style="display: block; width: 100%; height: 100%"><path d="M0 0h120v120H0z" fill="#CBD8EA"></path><path d="M0 104h120v16H0z" fill="#6C7E97"></path><path d="M20 46h80v60H20z" fill="#FFFFFF"></path><path d="M16 26h88l8 26H8z" fill="#B5302A"></path><path d="M34 26h17l-3 26H27zM69 26h17l7 26H72z" fill="#FFFFFF"></path><path d="M28 62h38v28H28z" fill="#8FB3DC"></path><path d="M74 62h18v44H74z" fill="#14315C"></path></svg></sc-if></span><span><strong style="font-size: 16px">{{ price }}</strong><span style="display: block; font-size: 14px; color: #4C5B73">{{ sub }}</span></span></div></header>
+<main aria-live="polite" style="position: absolute; left: 0; right: 0; top: 176px; bottom: 206px; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{ msgs }}" as="s" hint-placeholder-count="3"><div style="align-self: {{ s.side }}; max-width: 274px; padding: 11px 15px; border-radius: 18px; background: {{ s.bg }}; color: {{ s.fg }}; font-size: 16px; overflow-wrap: anywhere"><sc-if value="{{ s.card }}"><div style="width: 234px"><div style="font-size: 14px">Job application</div><strong style="font-family: Alexandria, sans-serif; display: block; font-size: 17px">{{ s.card.name }}</strong><div style="font-size: 14px; margin-top: 4px"><span dir="ltr">{{ s.card.phone }}</span><br>{{ s.card.job }}<br><span>Experience:</span> {{ s.card.exp }}</div><div style="display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; padding: 10px; border-radius: 12px; background: #FFDF93; color: #10203A"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h5"></path></svg><span dir="ltr" style="min-width: 0; font-weight: 700; font-size: 14px; overflow-wrap: anywhere">{{ s.card.file }}</span></div></div></sc-if>{{ s.text }}</div></sc-for></main>
+<div style="position: absolute; left: 0; right: 0; bottom: 84px; height: 122px"><div style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px"><sc-for list="{{ quick }}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{ c.pick }}" style="height: 44px; padding: 0 16px; border: 1px solid #8A9BB5; border-radius: 22px; background: #FFFFFF; color: #14315C; font-family: inherit; font-weight: 600; font-size: 14px; white-space: nowrap; flex: none; cursor: pointer">{{ c.label }}</button></sc-for></div>
+<div style="display: flex; gap: 10px; padding: 10px 20px 0"><input type="text" aria-label="Write a message" placeholder="Write a message" value="{{ draft }}" onChange="{{ type }}" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; border-radius: 14px; border: 1px solid #8A9BB5; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #10203A; margin-top: 0; flex: 1; min-width: 0"><button type="button" aria-label="Send" onClick="{{ send }}" style="width: 50px; height: 50px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; display: grid; place-items: center; padding: 0; flex: none; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12 20 4l-5 16-4-7z"></path></svg></button></div></div>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-top: 1px solid #D5DDE8; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 6px 18px">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="Homes.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg>Browse</a>
+<a href="Post.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><span style="width: 40px; height: 30px; border-radius: 15px; background: #B5302A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg></span>Post</a>
+<a href="Inbox.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 700; color: #B5302A"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"></path></svg>Messages</a>
+<a href="Account.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21c0-5 4-7 8-7s8 2 8 7"></path></svg>Account</a>
+</nav>
+</div>
+</template>
+<template id="t-Account">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<main style="position: absolute; inset: 0 0 84px 0; overflow-y: auto; overflow-x: hidden; padding: 52px 20px 28px">
+<div style="display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="font-family: Alexandria, sans-serif; width: 64px; height: 64px; border-radius: 32px; background: #14315C; color: #FFFFFF; display: grid; place-items: center; font-weight: 700; font-size: 26px">M</span><div><h1 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; font-size: 24px">Mariam Adel</h1><div style="color: #4C5B73; margin-top: 2px">Bayonne, NJ</div></div></div>
+<h2 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 700; font-size: 18px; margin: 22px 0 10px">My ads</h2>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 4px 16px"><sc-for list="{{ ads }}" as="t" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px; min-height: 72px; border-bottom: 1px solid #E3EAF3"><div style="flex: 1"><strong style="font-size: 16px">{{ t.name }}</strong><div style="font-size: 14px; font-weight: 600; color: {{ t.col }}">{{ t.state }}</div></div><button type="button" aria-label="{{ t.aria }}" onClick="{{ t.flip }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #E3EAF3; color: #14315C; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{ t.cta }}</button></div></sc-for>
+<a href="Post.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 56px; font-weight: 700; font-size: 16px; color: #B5302A"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg>Post a new ad</a></div>
+<section style="background: #FFFFFF; border-radius: 18px; padding: 4px 16px; margin-top: 16px"><a data-f="Saved" href="Homes.dc.html" style="display: flex; align-items: center; min-height: 60px; border-bottom: 1px solid #E3EAF3; color: #10203A"><span style="flex: 1"><strong style="font-size: 16px; font-weight: 600">Saved homes</strong><span style="display: block; color: #4C5B73; font-size: 14px">Places you liked</span></span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m9 5 7 7-7 7"></path></svg></a><a href="Inbox.dc.html" style="display: flex; align-items: center; min-height: 60px; border-bottom: 1px solid #E3EAF3; color: #10203A"><span style="flex: 1"><strong style="font-size: 16px; font-weight: 600">Messages</strong><span style="display: block; color: #4C5B73; font-size: 14px">Talk with owners and employers</span></span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m9 5 7 7-7 7"></path></svg></a><a href="Advertise.dc.html" style="display: flex; align-items: center; min-height: 60px; border-bottom: 1px solid #E3EAF3; color: #10203A"><span style="flex: 1"><strong style="font-size: 16px; font-weight: 600">Advertise your business</strong><span style="display: block; color: #4C5B73; font-size: 14px">Banner ads across the app</span></span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m9 5 7 7-7 7"></path></svg></a></section>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px"><a data-lang="toggle" href="Account.dc.html" lang="ar" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; background: #14315C">العربية</a><a href="Welcome.dc.html" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; background: #D5DFEC; color: #10203A">Sign out</a></div>
+</main>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-top: 1px solid #D5DDE8; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 6px 18px">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="Homes.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg>Browse</a>
+<a href="Post.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><span style="width: 40px; height: 30px; border-radius: 15px; background: #B5302A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg></span>Post</a>
+<a href="Inbox.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"></path></svg>Messages</a>
+<a href="Account.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 700; color: #B5302A"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21c0-5 4-7 8-7s8 2 8 7"></path></svg>Account</a>
+</nav>
+</div>
+</template>
+<template id="t-Advertise">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<main style="position: absolute; inset: 0; overflow-y: auto; padding: 52px 20px 30px">
+<div style="display: flex; align-items: center; gap: 12px"><a href="Account.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; color: #14315C; display: grid; place-items: center; flex: none"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">Advertise</h1></div>
+<sc-if value="{{ form }}" hint-placeholder-val="{{ true }}"><div>
+<div aria-label="Ad preview" role="group" style="margin-top: 18px; min-height: 126px; border-radius: 18px; background: #FFDF93; display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 16px"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere"><span style="display: inline-block; align-self: flex-start; padding: 1px 8px; border-radius: 6px; border: 1px solid #4C5B73; font-size: 12px; font-weight: 600; color: #33435E">{{ place }}</span><strong style="font-family: Alexandria, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3">{{ headShown }}</strong><span style="font-size: 14px; color: #33435E">{{ bizShown }}</span></div><svg aria-hidden="true" viewBox="0 0 96 96" width="84" height="84" style="flex: none; display: block"><path d="M14 40h68v46H14z" fill="#FFFFFF"></path><path d="M10 14h76l6 26H4z" fill="#B5302A"></path><path d="M25 14h15l-2 26H20zM56 14h15l5 26H58z" fill="#FFFFFF"></path><path d="M22 52h26v20H22z" fill="#8FA8CB"></path><path d="M56 52h18v34H56z" fill="#14315C"></path></svg></div>
+<label style="display: block; margin-top: 16px; font-weight: 600">Your headline<input type="text" maxlength="40" value="{{ head }}" onChange="{{ setHead }}" placeholder="Fresh bread every morning" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; border-radius: 14px; border: 1px solid #8A9BB5; background: #FFFFFF; font: inherit; font-size: 16px; color: #10203A"></label>
+<label style="display: block; margin-top: 12px; font-weight: 600">Business and city<input type="text" maxlength="40" value="{{ biz }}" onChange="{{ setBiz }}" placeholder="Bakery in Bayonne, NJ" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; border-radius: 14px; border: 1px solid #8A9BB5; background: #FFFFFF; font: inherit; font-size: 16px; color: #10203A"></label>
+<h2 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 700; font-size: 18px; margin-top: 20px">Where it shows</h2>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 0 16px; margin-top: 8px"><sc-for list="{{ places }}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid #E3EAF3; background: transparent; color: #10203A; font-family: inherit; font-size: 16px; font-weight: {{ c.w }}; text-align: start; cursor: pointer"><span style="width: 24px; height: 24px; border-radius: 12px; flex: none; border: {{ c.ring }}"></span><span style="flex: 1">{{ c.label }}</span><span style="font-size: 14px; font-weight: 500; color: #4C5B73">Price soon</span></button></sc-for></div>
+<h2 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 700; font-size: 18px; margin-top: 20px">How long</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px"><sc-for list="{{ weeks }}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="height: 46px; border: 0; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button></sc-for></div>
+<button type="button" onClick="{{ send }}" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 18px">Send for review</button>
+</div></sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div style="padding-top: 130px; text-align: center; display: flex; flex-direction: column; align-items: center"><span style="width: 84px; height: 84px; border-radius: 42px; background: #1C6B4A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m5 12 5 5 9-10"></path></svg></span><h2 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin-top: 22px">Ad sent</h2><p style="margin: 10px 0 24px; font-size: 16px; color: #33435E">{{ sentText }} The team approves every ad before it goes live.</p><button type="button" onClick="{{ edit }}" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; background: #14315C">Edit my ad</button><a href="Main.dc.html" style="display: grid; place-items: center; height: 54px; margin-top: 6px; font-weight: 700">Back to home</a></div></sc-if>
+</main>
+
+</div>
+</template>
+<template id="t-Inbox">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<main style="position: absolute; inset: 0 0 84px 0; overflow-y: auto; padding: 52px 20px 28px"><h1 style="margin: 0; font-family: Alexandria, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.15">Messages</h1>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 0 16px; margin-top: 18px"><sc-for list="{{ list }}" as="t"><a data-talk="{{ t.key }}" href="Chat.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 82px; border-bottom: 1px solid #E3EAF3; color: #10203A"><span aria-hidden="true" style="font-family: Alexandria, sans-serif; width: 50px; height: 50px; border-radius: 25px; background: {{ t.bg }}; color: #FFFFFF; display: grid; place-items: center; font-weight: 700; font-size: 18px; flex: none">{{ t.ini }}</span><span style="flex: 1; min-width: 0"><strong style="display: block; font-size: 16px">{{ t.who }}</strong><span style="display: block; font-size: 14px; color: #4C5B73; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ t.last }}</span></span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m9 5 7 7-7 7"></path></svg></a></sc-for></div></main>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-top: 1px solid #D5DDE8; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 6px 18px">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="Homes.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4"></path></svg>Browse</a>
+<a href="Post.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><span style="width: 40px; height: 30px; border-radius: 15px; background: #B5302A; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg></span>Post</a>
+<a href="Inbox.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 700; color: #B5302A"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"></path></svg>Messages</a>
+<a href="Account.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: #4C5B73"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21c0-5 4-7 8-7s8 2 8 7"></path></svg>Account</a>
+</nav>
+</div>
+</template>
+<template id="t-Apply">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #EDF1F6; color: #10203A; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<main style="position: absolute; inset: 0 0 100px 0; overflow-y: auto; padding: 52px 20px 24px">
+<div style="display: flex; align-items: center; gap: 12px"><a href="Jobs.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; color: #14315C; display: grid; place-items: center; flex: none"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 800; font-size: 28px; line-height: 1.15">Apply</h1></div>
+<section style="margin-top: 18px; padding: 16px; border-radius: 18px; background: #14315C; color: #FFFFFF"><h2 style="font-family: Alexandria, sans-serif; margin: 0; font-weight: 700; font-size: 18px">{{ job }}</h2><div style="font-weight: 600; margin-top: 2px">{{ pay }}</div><div style="font-size: 14px; color: #DCE6F3">{{ who }}, {{ city }}</div></section>
+<h2 style="font-family: Alexandria, sans-serif; margin: 22px 0 8px; font-weight: 700; font-size: 18px">Your resume</h2>
+<sc-if value="{{ noFile }}"><div>
+<label style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 84px; border: 2px dashed {{ edge }}; border-radius: 16px; color: #14315C; font-weight: 700; font-size: 16px; cursor: pointer; position: relative"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"></path></svg>Upload resume<input type="file" aria-label="Upload resume" accept=".pdf,.doc,.docx,image/*" onChange="{{ pick }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer"></label>
+<button type="button" onClick="{{ useSaved }}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 4px; border: 0; background: transparent; color: #B5302A; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h5"></path></svg>Use my saved resume</button></div></sc-if>
+<sc-if value="{{ hasFile }}"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #CFE8DC"><span style="color: #1C6B4A; display: flex"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h5"></path></svg></span><div style="flex: 1; min-width: 0"><strong style="display: block; font-size: 15px; overflow-wrap: anywhere"><span dir="ltr">{{ file }}</span></strong><span style="font-size: 14px; color: #33435E">Ready to send</span></div><button type="button" onClick="{{ drop }}" style="height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: #FFFFFF; color: #14315C; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer">Change</button></div></sc-if>
+<label style="display: block; margin-top: 14px; font-weight: 600">Full name<input type="text" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; border-radius: 14px; border: 1px solid #8A9BB5; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #10203A"></label>
+<label style="display: block; margin-top: 12px; font-weight: 600">Phone<input type="tel" autocomplete="tel" value="{{ phone }}" onChange="{{ setPhone }}" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; border-radius: 14px; border: 1px solid #8A9BB5; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #10203A"></label>
+<h2 style="margin: 14px 0 6px; font-weight: 600; font-size: 16px">Experience in this work</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ exps }}" as="c"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="height: 48px; padding: 0 4px; border: 0; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button></sc-for></div>
+<label style="display: block; margin-top: 14px; font-weight: 600">Message<input type="text" value="{{ note }}" onChange="{{ setNote }}" placeholder="I can start next week" style="display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; border-radius: 14px; border: 1px solid #8A9BB5; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #10203A"></label>
+</main>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; min-height: 100px; background: #FFFFFF; border-top: 1px solid #D5DDE8; padding: 14px 20px 16px"><button type="button" onClick="{{ send }}" style="font-family: Alexandria, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border: 0; border-radius: 16px; background: #B5302A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12 20 4l-5 16-4-7z"></path></svg>Send application</button><p aria-live="polite" style="margin: 6px 0 0; text-align: center; font-size: 14px; font-weight: 600; color: {{ tipCol }}">{{ tip }}</p></div>
+</div>
+</template>
+<script>
+{
+// ---- sample data
+const HOMES = [
+{ kind: 'Rent', price: '$2,400 a month', name: '2-bedroom apartment', city: 'Bayonne, NJ', pic: 'apt', feat: true, beds: '2', baths: '1', ev: '2nd', el: 'floor', who: 'Sam, owner', desc: 'Bright apartment near the light rail. Heat and hot water included. Available February 1.' },
+{ kind: 'Buy', price: '$565,000', name: '3-bedroom house', city: 'Staten Island, NY', pic: 'house', feat: true, beds: '3', baths: '2', ev: '1 car', el: 'parking', who: 'Nadia, realtor', desc: 'Quiet street, new kitchen and a small back garden. Close to schools and the bus.' },
+{ kind: 'Rent', price: '$2,950 a month', name: '1-bedroom, high floor', city: 'Jersey City, NJ', pic: 'tower', feat: false, beds: '1', baths: '1', ev: '12th', el: 'floor', who: 'Omar, owner', desc: 'High floor with a river view. Elevator, gym and laundry in the building.' },
+{ kind: 'Buy', price: '$699,000', name: 'Two-family house', city: 'Bayonne, NJ', pic: 'house', feat: false, beds: '5', baths: '3', ev: '2 cars', el: 'parking', who: 'Peter, owner', desc: 'Two full apartments with separate entrances. Live in one and rent the other.' },
+{ kind: 'Rent', price: '$1,150 a month', name: 'Room in shared flat', city: 'Astoria, NY', pic: 'apt', feat: false, beds: '1', baths: '1', ev: '3rd', el: 'floor', who: 'Lina, roommate', desc: 'Furnished room, shared kitchen and bathroom. Five minutes from the train.' },
+{ kind: 'Buy', price: '$430,000', name: '2-bedroom condo', city: 'Jersey City, NJ', pic: 'tower', feat: false, beds: '2', baths: '1', ev: '5th', el: 'floor', who: 'Nadia, realtor', desc: 'Move-in ready condo with a balcony. Low monthly fees.' }];
+const BIZ = [['For sale', 'Deli', '$85,000', 'Staten Island, NY', 1], ['For sale', 'Hair salon', '$60,000', 'Bayonne, NJ', 0], ['For sale', 'Pizza shop', '$140,000', 'Jersey City, NJ', 1], ['For sale', 'Laundromat', '$220,000', 'Astoria, NY', 0], ['Services', 'Realtor', 'Rentals and sales', 'Bayonne, NJ', 1], ['Services', 'Moving company', 'Local moves', 'Jersey City, NJ', 0], ['Services', 'Tax office', 'Arabic and English', 'Staten Island, NY', 1]];
+const JOBS = [['Cashier', '$19 an hour', 'Part time', 'Jersey City, NJ', 1, 'Grove Market'], ['Delivery driver', '$22 an hour', 'Full time', 'Bayonne, NJ', 0, 'Corner Pizza'], ['Medical receptionist', '$21 an hour', 'Full time', 'Staten Island, NY', 0, 'Family Clinic'], ['Pharmacy technician', '$24 an hour', 'Full time', 'Astoria, NY', 0, 'Astoria Pharmacy'], ['Weekend cook', '$20 an hour', 'Part time', 'Jersey City, NJ', 0, 'Nile Kitchen']];
+const AR = {
+"American Coptic Community": "الجالية القبطية الأمريكية",
+"New York and New Jersey": "نيويورك ونيوجيرسي",
+"New York": "نيويورك",
+"New Jersey": "نيوجيرسي",
+"Homes, jobs and businesses, posted by your neighbors.": "بيوت وشغل وبيزنس، من ناس حواليك.",
+"Open to everyone. Demo with sample listings.": "مفتوح لكل الناس. نسخة تجريبية بإعلانات مثال.",
+"Find a home, a job": "لاقي بيت أو شغل",
+"or a business": "أو بيزنس",
+"Search homes, jobs, businesses": "دوّر على شقة، شغل، بيزنس",
+"Categories": "الأقسام",
+"Rent": "إيجار",
+"Buy": "بيع",
+"Jobs": "شغل",
+"Business": "بيزنس",
+"Homes": "بيوت",
+"Ads": "إعلانات",
+"Ad": "إعلان",
+"ع": "EN",
+"Switch to Arabic": "Switch to English",
+"العربية": "English",
+"Find your next rental": "لاقي شقتك الجاية",
+"Realtor in Bayonne, NJ": "سمسار عقارات في بايون",
+"Moving this month?": "بتنقل الشهر ده؟",
+"Movers in Jersey City, NJ": "نقل عفش في جيرسي سيتي",
+"Taxes done in Arabic": "ضرايبك بالعربي",
+"Tax office in Staten Island": "مكتب ضرايب في ستاتن آيلاند",
+"Just posted": "نزل دلوقتي",
+"See all": "شوف الكل",
+"Home": "الرئيسية",
+"Browse": "تصفّح",
+"Post": "انشر",
+"Messages": "الرسايل",
+"Account": "حسابي",
+"Main": "القائمة",
+"Sections": "الأقسام",
+"Back": "رجوع",
+"Bayonne, NJ": "بايون، نيوجيرسي",
+"Jersey City, NJ": "جيرسي سيتي، نيوجيرسي",
+"Staten Island, NY": "ستاتن آيلاند، نيويورك",
+"Astoria, NY": "أستوريا، نيويورك",
+"2-bedroom apartment": "شقة أوضتين نوم",
+"3-bedroom house": "بيت ٣ أوض نوم",
+"1-bedroom, high floor": "شقة أوضة، دور عالي",
+"Two-family house": "بيت لعيلتين",
+"Room in shared flat": "أوضة في شقة مشتركة",
+"2-bedroom condo": "كوندو أوضتين نوم",
+"1-bedroom apartment": "شقة أوضة نوم",
+"Search homes": "دوّر على بيت",
+"City or number of bedrooms": "المدينة أو نوع البيت",
+"Search jobs": "دوّر على شغل",
+"Driver, cashier, office": "سواق، كاشير، مكتب",
+"Search businesses": "دوّر على بيزنس",
+"Deli, salon, tax office": "ديلي، صالون، ضرايب",
+"All": "الكل",
+"Saved": "المحفوظ",
+"Featured": "مميّز",
+"Save this home": "احفظ البيت",
+"Nothing matches yet. Try another filter or word.": "مفيش نتايج. جرّب فلتر أو كلمة تانية.",
+"bedrooms": "أوض نوم",
+"bathroom": "حمّام",
+"bathrooms": "حمّامات",
+"floor": "الدور",
+"available": "متاح من",
+"parking": "باركينج",
+"2nd": "التاني",
+"12th": "الاتناشر",
+"3rd": "التالت",
+"5th": "الخامس",
+"1 car": "عربية",
+"2 cars": "عربيتين",
+"2.5": "٢٫٥",
+"Bright apartment near the light rail. Heat and hot water included. Available February 1.": "شقة منوّرة قريبة من اللايت ريل. التدفئة والمية السخنة على صاحب البيت. متاحة من ١ فبراير.",
+"Quiet street, new kitchen and a small back garden. Close to schools and the bus.": "شارع هادي ومطبخ جديد وجنينة صغيرة ورا. قريب من المدارس والأتوبيس.",
+"High floor with a river view. Elevator, gym and laundry in the building.": "دور عالي بيطل على النهر. أسانسير وجيم ومغسلة في العمارة.",
+"Two full apartments with separate entrances. Live in one and rent the other.": "شقتين كاملين وكل واحدة بمدخل لوحدها. اسكن في واحدة وأجّر التانية.",
+"Furnished room, shared kitchen and bathroom. Five minutes from the train.": "أوضة مفروشة، والمطبخ والحمّام مشترك. خمس دقايق من القطر.",
+"Move-in ready condo with a balcony. Low monthly fees.": "كوندو جاهز للسكن وفيه بلكونة. المصاريف الشهرية قليلة.",
+"Sam, owner": "سام، صاحب البيت",
+"Nadia, realtor": "نادية، سمسارة",
+"Peter, owner": "بيتر، صاحب البيت",
+"Omar, owner": "عمر، صاحب البيت",
+"Lina, roommate": "لينا، ساكنة في الشقة",
+"Phone verified": "التليفون متأكد منه",
+"Stay safe:": "خلّي بالك:",
+"see the place before you send any money.": "شوف المكان قبل ما تبعت أي فلوس.",
+"Call": "اتصل",
+"Message": "رسالة",
+"Cashier": "كاشير",
+"Cashier, evening shift": "كاشير، وردية مسائية",
+"Delivery driver": "سواق توصيل",
+"Medical receptionist": "موظف استقبال عيادة",
+"Pharmacy technician": "فني صيدلية",
+"Weekend cook": "طباخ ويك إند",
+"Weekend cook wanted": "مطلوب طباخ ويك إند",
+"Full time": "دوام كامل",
+"Part time": "دوام جزئي",
+"Apply": "قدّم",
+"Applied": "قدّمت",
+"For sale": "للبيع",
+"Services": "خدمات",
+"Deli": "محل ديلي",
+"Deli for sale": "محل ديلي للبيع",
+"Hair salon": "صالون شعر",
+"Pizza shop": "محل بيتزا",
+"Laundromat": "مغسلة",
+"Realtor": "سمسار عقارات",
+"Moving company": "نقل عفش",
+"Tax office": "مكتب ضرايب",
+"Rentals and sales": "إيجار وبيع",
+"Local moves": "نقل محلي",
+"Arabic and English": "عربي وإنجليزي",
+"Advertise your business": "أعلن عن البيزنس بتاعك",
+"Post an ad": "انشر إعلان",
+"Home for rent": "بيت للإيجار",
+"Home for sale": "بيت للبيع",
+"Job": "وظيفة",
+"Title": "عنوان الإعلان",
+"Monthly rent": "الإيجار الشهري",
+"Price": "السعر",
+"Pay per hour": "الأجر في الساعة",
+"Asking price": "السعر المطلوب",
+"City": "المدينة",
+"Add photos": "ضيف صور",
+"Free": "مجاني",
+"Shows in the normal list": "يظهر في القايمة العادية",
+"Shows first, with a gold label": "يظهر الأول وعليه علامة دهبي",
+"Price soon": "السعر قريب",
+"Post my ad": "انشر الإعلان",
+"Every home and job here is open to everyone.": "كل بيت ووظيفة هنا مفتوحين لكل الناس.",
+"Ad sent": "الإعلان اتبعت",
+"We check every ad, then it goes live.": "بنراجع كل إعلان وبعدها ينزل.",
+"Post another ad": "انشر إعلان تاني",
+"Back to home": "ارجع للرئيسية",
+"Hello, is the apartment still available?": "أهلاً، الشقة لسه متاحة؟",
+"Yes, it is. Would you like to see it?": "أيوه متاحة. تحب تشوفها؟",
+"Yes please. Is Saturday good?": "أيوه يا ريت. السبت مناسب؟",
+"Hi, I can help with your taxes. Do you have your W-2?": "أهلاً، أقدر أساعدك في الضرايب. معاك الـ W-2؟",
+"What is the address?": "العنوان إيه؟",
+"Is parking included?": "في باركينج؟",
+"Thank you": "شكراً",
+"Is it still for sale?": "لسه للبيع؟",
+"When can I visit?": "أقدر أزور إمتى؟",
+"Write a message": "اكتب رسالة",
+"Send": "ابعت",
+"Say hello": "ابدأ الكلام",
+"Mariam Adel": "مريم عادل",
+"M": "م",
+"My ads": "إعلاناتي",
+"Live now": "شغّال دلوقتي",
+"Paused": "متوقف",
+"In review": "تحت المراجعة",
+"Pause": "وقّف",
+"Resume": "شغّل",
+"Remove": "امسح",
+"Post a new ad": "انشر إعلان جديد",
+"Saved homes": "البيوت المحفوظة",
+"Places you liked": "الأماكن اللي عجبتك",
+"Talk with owners and employers": "كلّم أصحاب البيوت والشغل",
+"Banner ads across the app": "بانر جوه الأبلكيشن",
+"Sign out": "تسجيل خروج",
+"Advertise": "أعلن معانا",
+"Your headline": "عنوان إعلانك",
+"Your business and city": "اسم البيزنس والمدينة",
+"Business and city": "البيزنس والمدينة",
+"Fresh bread every morning": "عيش طازة كل يوم",
+"Bakery in Bayonne, NJ": "مخبز في بايون",
+"Where it shows": "هيظهر فين",
+"Home banner": "بانر الرئيسية",
+"Top of Homes": "فوق البيوت",
+"Top of Jobs": "فوق الشغل",
+"How long": "المدة",
+"1 week": "أسبوع",
+"2 weeks": "أسبوعين",
+"4 weeks": "٤ أسابيع",
+"Send for review": "ابعت للمراجعة",
+"Edit my ad": "عدّل الإعلان",
+"Home details": "تفاصيل البيت",
+"Welcome": "الترحيب",
+"The team approves every ad before it goes live.": "الفريق بيوافق على كل إعلان قبل ما ينزل.",
+"Upload resume": "ارفع الريزومي",
+"Use my saved resume": "استخدم الريزومي المحفوظ",
+"Your resume": "الريزومي بتاعك",
+"Ready to send": "جاهز للإرسال",
+"Change": "غيّر",
+"Full name": "الاسم بالكامل",
+"Phone": "التليفون",
+"Experience in this work": "خبرتك في الشغل ده",
+"New to it": "جديد عليه",
+"Under 1 year": "أقل من سنة",
+"Over 1 year": "أكتر من سنة",
+"I can start next week": "أقدر أبدأ الأسبوع الجاي",
+"Send application": "ابعت الطلب",
+"It opens a chat with the employer.": "هيفتحلك رسالة مع صاحب الشغل.",
+"Add your resume first.": "ضيف الريزومي الأول.",
+"Add your name and phone.": "اكتب اسمك وتليفونك.",
+"Job application": "طلب شغل",
+"Experience:": "الخبرة:",
+"Open chat": "افتح الرسالة",
+"Thanks, I got your resume. Can you come in tomorrow?": "شكراً، الريزومي وصلني. تقدر تيجي بكرة؟",
+"Yes, what time?": "أيوه، الساعة كام؟",
+"Can you come in tomorrow?": "تقدر تيجي بكرة؟",
+"When can you start?": "تقدر تبدأ إمتى؟",
+"Applied to your job": "قدّم على وظيفتك",
+"Karim Saad": "كريم سعد",
+"Hello, I would love to work with you.": "أهلاً، يسعدني أشتغل معاك.",
+"Grove Market": "جروف ماركت",
+"Corner Pizza": "كورنر بيتزا",
+"Family Clinic": "عيادة العيلة",
+"Astoria Pharmacy": "صيدلية أستوريا",
+"Nile Kitchen": "مطبخ النيل",
+"Apply for a job": "قدّم على شغل"
+};
+let APP = { lang: 'en', home: 0, talk: 'h0', job: 0, sent: {}, keys: ['h0', 'a1', 'Tax office'], ads: [{ name: '1-bedroom apartment', live: 1 }, { name: 'Weekend cook wanted', live: 0 }],
+logs: { a1: [['them', '', { job: 'Weekend cook', name: 'Karim Saad', phone: '(551) 555-0123', exp: 'Over 1 year', file: 'Karim_Saad_Resume.pdf' }], ['them', 'Hello, I would love to work with you.']], h0: [['me', 'Hello, is the apartment still available?'], ['them', 'Yes, it is. Would you like to see it?'], ['me', 'Yes please. Is Saturday good?']], 'Tax office': [['them', 'Hi, I can help with your taxes. Do you have your W-2?']] } };
+const pic = (h) => ({ apt: h.pic === 'apt', house: h.pic === 'house', tower: h.pic === 'tower' });
+function thread(key) {
+  const log = APP.logs[key] ||= [];
+  if (/^h\d$/.test(key)) { const h = HOMES[+key[1]]; return { ...pic(h), shop: false, who: h.who, price: h.price, sub: h.name, log }; }
+  const no = { apt: false, house: false, tower: false, shop: true };
+  if (/^j\d$/.test(key)) { const j = JOBS[+key[1]]; return { ...no, who: j[5], price: j[0], sub: j[1], log, quick: ['Yes, what time?', 'What is the address?', 'Thank you'] }; }
+  if (key === 'a1') return { ...no, who: 'Karim Saad', price: 'Weekend cook wanted', sub: 'Applied to your job', log, quick: ['Can you come in tomorrow?', 'When can you start?', 'Thank you'] };
+  const b = BIZ.find((x) => x[1] === key) || BIZ[0];
+  return { apt: false, house: false, tower: false, shop: true, who: b[1], price: b[2], sub: b[3], log };
+}
+
+// ---- screens: each class gives the values its <template> shows
+class DCLogic { props = {}; state = {}; setState(o) { this.state = { ...this.state, ...o }; draw(); } }
+const C = {}, S = {};
+C.Welcome = class extends DCLogic {
+renderVals() { return {}; }
+}
+C.Main = class extends DCLogic {
+renderVals() { return {}; }
+}
+C.Homes = class extends DCLogic {
+state = { f: 'All', q: '', saved: { 1: true } };
+renderVals() {
+
+const { f, q, saved } = this.state, t = q.trim().toLowerCase();
+const list = HOMES.map((h, i) => ({ ...h, i, ...pic(h), saved: !!saved[i], fill: saved[i] ? '#B5302A' : 'none', aria: (saved[i] ? 'Remove saved: ' : 'Save ') + h.name,
+save: () => this.setState({ saved: { ...saved, [i]: !saved[i] } }) })).filter((s) => (f === 'All' || s.kind === f || (f === 'Saved' && s.saved) || (f === 'New York' && s.city.endsWith('NY')) || (f === 'New Jersey' && s.city.endsWith('NJ'))) && (!t || (s.name + ' ' + s.city).toLowerCase().includes(t)));
+return { q, list, none: !list.length, type: (e) => this.setState({ q: e.target.value }),
+chips: ['All', 'Rent', 'Buy', 'Saved', 'New Jersey', 'New York'].map((f) => ({ label: f, bg: this.state.f === f ? '#14315C' : '#FFFFFF', fg: this.state.f === f ? '#FFFFFF' : '#10203A', on: this.state.f === f, pick: () => this.setState({ f }) })) };
+}
+}
+C.Listing = class extends DCLogic {
+state = { show: false };
+renderVals() {
+const i = APP.home, h = HOMES[i], saved = !!S.Homes.state.saved[i];
+return { ...h, ...pic(h), ini: tr(h.who)[0], bl: h.baths === '1' ? 'bathroom' : 'bathrooms', saved, fill: saved ? '#B5302A' : 'none', phone: this.state.show ? '(201) 555-0142' : 'Call',
+save: () => S.Homes.setState({ saved: { ...S.Homes.state.saved, [i]: !saved } }), call: () => this.setState({ show: !this.state.show }) };
+}
+};
+C.Jobs = class extends DCLogic {
+state = { f: 'All', q: '' };
+renderVals() {
+const all = JOBS, sent = APP.sent;
+const { f, q } = this.state, t = q.trim().toLowerCase();
+const list = all.map((a, i) => ({ name: a[0], pay: a[1], type: a[2], city: a[3], feat: !!a[4], card: a[4] ? '#FFDF93' : '#FFFFFF', aria: (sent[i] ? 'Applied: ' : 'Apply for ') + a[0], cta: sent[i] ? 'Open chat' : 'Apply', bg: sent[i] ? '#1C6B4A' : '#14315C', apply: () => { APP.job = i; APP.talk = 'j' + i; if (!sent[i]) S.Apply.state = { ...S.Apply.state, note: '', err: '' }; location.hash = sent[i] ? 'chat' : 'apply'; } }))
+.filter((s) => (f === 'All' || s.type === f || (f === 'New York' && s.city.endsWith('NY')) || (f === 'New Jersey' && s.city.endsWith('NJ'))) && (!t || (s.name + ' ' + s.city).toLowerCase().includes(t)));
+return { q, list, none: !list.length, type: (e) => this.setState({ q: e.target.value }),
+chips: ['All', 'Full time', 'Part time', 'New Jersey', 'New York'].map((f) => ({ label: f, bg: this.state.f === f ? '#14315C' : '#FFFFFF', fg: this.state.f === f ? '#FFFFFF' : '#10203A', on: this.state.f === f, pick: () => this.setState({ f }) })) };
+}
+}
+C.Business = class extends DCLogic {
+state = { f: 'For sale', q: '' };
+renderVals() {
+const all = BIZ;
+const { f, q } = this.state, t = q.trim().toLowerCase();
+const list = all.map((a) => ({ kind: a[0], name: a[1], line: a[2], city: a[3], red: !!a[4], green: !a[4], key: a[1], aria: 'Message ' + a[1] })).filter((s) => s.kind === f && (!t || (s.name + ' ' + s.city).toLowerCase().includes(t)));
+return { q, list, none: !list.length, type: (e) => this.setState({ q: e.target.value }),
+chips: ['For sale', 'Services'].map((f) => ({ label: f, bg: this.state.f === f ? '#14315C' : '#FFFFFF', fg: this.state.f === f ? '#FFFFFF' : '#10203A', on: this.state.f === f, pick: () => this.setState({ f }) })) };
+}
+}
+C.Post = class extends DCLogic {
+state = { k: 'Home for rent', plan: 'Free', title: '', n: 0, sent: false };
+renderVals() {
+const { k, plan, title, n, sent } = this.state;
+const L = { 'Home for rent': ['Monthly rent', '2-bedroom apartment'], 'Home for sale': ['Price', '3-bedroom house'], 'Job': ['Pay per hour', 'Cashier, evening shift'], 'Business': ['Asking price', 'Deli for sale'] };
+return { form: !sent, sent, title, hint: L[k][1], priceLabel: L[k][0], photos: n === 0 ? 'Add photos' : n + (n === 1 ? ' photo added' : ' photos added'),
+setTitle: (e) => this.setState({ title: e.target.value }), addPhoto: () => this.setState({ n: Math.min(10, n + 1) }), send: () => { APP.ads.unshift({ name: title.trim() || L[k][1], live: 2 }); this.setState({ sent: true }); }, edit: () => this.setState({ sent: false, title: '', n: 0 }),
+kinds: Object.keys(L).map((v) => ({ label: v, on: v === k, bg: v === k ? '#14315C' : '#D5DFEC', fg: v === k ? '#FFFFFF' : '#10203A', pick: () => this.setState({ k: v }) })),
+plans: [['Free', 'Shows in the normal list', '$0'], ['Featured', 'Shows first, with a gold label', 'Price soon']].map((a) => ({ label: a[0], sub: a[1], cost: a[2], on: a[0] === plan, ring: a[0] === plan ? '7px solid #B5302A' : '2px solid #8A9BB5', pick: () => this.setState({ plan: a[0] }) })) };
+}
+}
+C.Chat = class extends DCLogic {
+state = { draft: '' };
+renderVals() {
+const { draft } = this.state, t = thread(APP.talk), add = (x) => { if (x.trim()) { t.log.push(['me', x.trim()]); this.setState({ draft: '' }); } };
+return { ...t, draft, type: (e) => this.setState({ draft: e.target.value }), send: () => add(draft),
+msgs: t.log.map((a) => ({ text: a[1], card: a[2], side: a[0] === 'me' ? 'flex-end' : 'flex-start', bg: a[0] === 'me' ? '#14315C' : '#FFFFFF', fg: a[0] === 'me' ? '#FFFFFF' : '#10203A' })),
+quick: (t.quick ? t.quick : t.shop ? ['Is it still for sale?', 'When can I visit?', 'Thank you'] : ['What is the address?', 'Is parking included?', 'Thank you']).map((label) => ({ label, pick: () => add(label) })) };
+}
+};
+C.Account = class extends DCLogic {
+renderVals() {
+return { ads: APP.ads.map((a) => ({ name: a.name, state: a.live === 2 ? 'In review' : a.live ? 'Live now' : 'Paused', col: a.live === 2 ? '#8A4A12' : a.live ? '#1C6B4A' : '#4C5B73', cta: a.live === 2 ? 'Remove' : a.live ? 'Pause' : 'Resume', aria: a.name,
+flip: () => { if (a.live === 2) APP.ads.splice(APP.ads.indexOf(a), 1); else a.live = a.live ? 0 : 1; this.setState({}); } })) };
+}
+};
+C.Advertise = class extends DCLogic {
+state = { head: '', biz: '', p: 'Home banner', w: 2, sent: false };
+renderVals() {
+const { head, biz, p, w, sent } = this.state, wk = (n) => n + (n === 1 ? ' week' : ' weeks');
+return { head, biz, sent, form: !sent, headShown: head || 'Your headline', bizShown: biz || 'Your business and city', place: 'Ad',
+sentText: p + ', ' + wk(w) + '.', send: () => this.setState({ sent: true }), edit: () => this.setState({ sent: false }),
+setHead: (e) => this.setState({ head: e.target.value }), setBiz: (e) => this.setState({ biz: e.target.value }),
+places: ['Home banner', 'Top of Homes', 'Top of Jobs'].map((v) => ({ label: v, on: v === p, w: v === p ? 700 : 500, ring: v === p ? '7px solid #B5302A' : '2px solid #8A9BB5', pick: () => this.setState({ p: v }) })),
+weeks: [1, 2, 4].map((v) => ({ label: wk(v), on: v === w, bg: v === w ? '#14315C' : '#D5DFEC', fg: v === w ? '#FFFFFF' : '#10203A', pick: () => this.setState({ w: v }) })) };
+}
+}
+C.Inbox = class extends DCLogic {
+renderVals() { return { list: APP.keys.map((key, i) => { const t = thread(key); return { ...t, key, ini: tr(t.who)[0], bg: ['#14315C', '#B5302A', '#1C6B4A'][i % 3], last: t.log.length ? (t.log[t.log.length - 1][1] || 'Job application') : 'Say hello' }; }) }; }
+};
+C.Apply = class extends DCLogic {
+state = { name: 'Mariam Adel', phone: '(201) 555-0187', exp: 'Under 1 year', note: '', file: '', err: '' };
+renderVals() {
+const s = this.state, j = JOBS[APP.job], set = (k) => (e) => this.setState({ [k]: e.target.value, err: '' });
+return { ...s, job: j[0], pay: j[1], city: j[3], who: j[5], noFile: !s.file, hasFile: !!s.file, edge: s.err && !s.file ? '#B5302A' : '#8A9BB5',
+tip: s.err || 'It opens a chat with the employer.', tipCol: s.err ? '#B5302A' : '#4C5B73',
+pick: (e) => { const f = e.target.files[0]; if (f) this.setState({ file: f.name, err: '' }); },
+useSaved: () => this.setState({ file: 'Mariam_Adel_Resume.pdf', err: '' }), drop: () => this.setState({ file: '' }),
+setName: set('name'), setPhone: set('phone'), setNote: set('note'),
+exps: ['New to it', 'Under 1 year', 'Over 1 year'].map((v) => ({ label: v, on: v === s.exp, bg: v === s.exp ? '#14315C' : '#D5DFEC', fg: v === s.exp ? '#FFFFFF' : '#10203A', pick: () => this.setState({ exp: v }) })),
+send: () => {
+if (!s.file) return this.setState({ err: 'Add your resume first.' });
+if (!s.name.trim() || !s.phone.trim()) return this.setState({ err: 'Add your name and phone.' });
+const key = 'j' + APP.job, log = thread(key).log;
+log.push(['me', '', { job: j[0], name: s.name.trim(), phone: s.phone.trim(), exp: s.exp, file: s.file }]);
+if (s.note.trim()) log.push(['me', s.note.trim()]);
+APP.keys = [key, ...APP.keys.filter((k) => k !== key)]; APP.talk = key; APP.sent[APP.job] = true;
+this.state = { ...s, note: '', err: '' };
+trail.pop(); location.replace('#chat');
+setTimeout(() => { log.push(['them', 'Thanks, I got your resume. Can you come in tomorrow?']); draw(); }, 2200);
+} };
+}
+};
+for (const k in C) S[k] = new C[k]();
+
+// ---- Arabic
+const num = (s) => s.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+function tr(s) {
+  if (APP.lang !== 'ar') return s;
+  const t = s.trim(); if (!t) return s;
+  if (AR[t]) return s.replace(t, AR[t]);
+  let m = t.match(/^(Give )?\$([\d,]+)( a month| an hour)?$/);
+  if (m) return num(m[2]).replace(',', '٬') + ' دولار' + (m[3] ? (m[3] === ' a month' ? ' في الشهر' : ' في الساعة') : '');
+  if (m = t.match(/^(\d+) photos? added$/)) return 'اتضاف ' + num(m[1]) + (m[1] === '1' ? ' صورة' : ' صور');
+  if (m = t.match(/^(.+), (\d weeks?)\. (The team .+)$/)) return tr(m[1]) + '، ' + tr(m[2]) + '. ' + tr(m[3]);
+  if (/^\d+$/.test(t)) return num(t);
+  if (/[\u0600-\u06ff]/.test(t)) return s.replace(/, /g, '، ');
+  return s;
+}
+
+// ---- fills a template: {{ holes }}, <sc-if>, <sc-for>
+const get = (c, p) => p.split('.').reduce((o, k) => o == null ? o : o[k], c);
+const HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+function fill(node, c, out) {
+  if (node.nodeType === 3) { out.append(document.createTextNode(tr(node.data.replace(HOLE, (_, p) => { const v = get(c, p); return v == null ? '' : tr(String(v)); })))); return; }
+  if (node.nodeType !== 1) return;
+  const val = (a) => get(c, a.match(/[\w.$]+/)[0]);
+  if (node.localName === 'sc-if') { if (val(node.getAttribute('value'))) node.childNodes.forEach((n) => fill(n, c, out)); return; }
+  if (node.localName === 'sc-for') { val(node.getAttribute('list')).forEach((x) => node.childNodes.forEach((n) => fill(n, { ...c, [node.getAttribute('as')]: x }, out))); return; }
+  const e = document.importNode(node, false);
+  for (const a of [...node.attributes]) {
+    if (/^on/.test(a.name)) { e.removeAttribute(a.name); e[a.name === 'onchange' ? 'oninput' : a.name] = val(a.value); continue; }
+    let v = a.value.replace(HOLE, (_, p) => String(get(c, p) ?? ''));
+    if (/^(placeholder|aria-label)$/.test(a.name)) v = tr(v);
+    if (a.name === 'value' && e.localName === 'input') e.value = v;
+    if (v !== a.value) e.setAttribute(a.name, v);
+  }
+  node.childNodes.forEach((n) => fill(n, c, e)); out.append(e);
+}
+// keeps the elements on screen, so typing and scrolling are not interrupted
+function sync(o, n) {
+  if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) { o.replaceWith(n); return; }
+  if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+  for (const a of [...o.attributes]) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name);
+  for (const a of n.attributes) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+  o.onclick = n.onclick; o.oninput = n.oninput;
+  if (o.localName === 'input' && n.hasAttribute('value') && o.value !== n.value) o.value = n.value;
+  const A = [...o.childNodes], B = [...n.childNodes];
+  B.forEach((b, i) => A[i] ? sync(A[i], b) : o.append(b));
+  A.slice(B.length).forEach((x) => x.remove());
+}
+
+// ---- moving between screens
+const NAMES = { Welcome: 'Welcome', Main: 'Home', Homes: 'Homes', Listing: 'Home details', Jobs: 'Jobs', Apply: 'Apply for a job', Business: 'Business', Post: 'Post an ad', Inbox: 'Messages', Account: 'Account', Advertise: 'Advertise' };
+const slug = (k) => k === 'Main' ? 'home' : k.toLowerCase();
+const fromHash = () => Object.keys(C).find((k) => slug(k) === location.hash.slice(1)) || 'Welcome';
+const scr = document.getElementById('scr'), list = document.getElementById('list');
+let cur = '', trail = [];
+function draw(dir) {
+  if (!cur) return;
+  const box = document.createElement('div');
+  document.getElementById('t-' + cur).content.childNodes.forEach((n) => fill(n, S[cur].renderVals(), box));
+  const root = box.querySelector('div');
+  scr.dir = APP.lang === 'ar' ? 'rtl' : 'ltr'; scr.lang = APP.lang; scr.dataset.s = cur;
+  if (dir || !scr.firstElementChild) { scr.className = ''; scr.replaceChildren(root); void scr.offsetWidth; scr.className = dir || ''; const m = cur === 'Chat' && root.querySelector('main'); if (m) m.scrollTop = 1e6; }
+  else {
+    const m = cur === 'Chat' && scr.querySelector('main'), n = m && m.children.length;
+    sync(scr.firstElementChild, root);
+    if (m && m.children.length > n) m.scrollTop = 1e6;
+  }
+  list.innerHTML = Object.keys(NAMES).map((k) => `<a href="#${slug(k)}"${k === cur ? ' aria-current="page"' : ''}>${NAMES[k]}</a>`).join('');
+}
+function show() {
+  const k = fromHash(), back = trail.at(-2) === k;
+  if (back) trail.pop(); else if (trail.at(-1) !== k) trail.push(k);
+  cur = k; draw(back ? 'bk' : 'go');
+}
+addEventListener('hashchange', show);
+scr.addEventListener('click', (ev) => {
+  const a = ev.target.closest('a[href$=".dc.html"]'); if (!a) return;
+  ev.preventDefault();
+  const to = a.getAttribute('href').replace('.dc.html', ''), d = a.dataset;
+  if (d.lang) { APP.lang = d.lang === 'toggle' ? (APP.lang === 'ar' ? 'en' : 'ar') : d.lang; try { localStorage.setItem('acc-lang', APP.lang); } catch {} }
+  if (d.f) S[to].state = { ...S[to].state, f: d.f, q: '' };
+  if (d.i) { APP.home = +d.i; S.Listing.state = { show: false }; }
+  if (d.talk) { APP.talk = d.talk === 'home' ? 'h' + APP.home : d.talk; if (!APP.keys.includes(APP.talk)) APP.keys.unshift(APP.talk); }
+  if (to === 'Post' && S.Post.state.sent) S.Post.state = new C.Post().state;
+  if (/^(Back|رجوع)$/.test(a.getAttribute('aria-label') || '') && trail.length > 1) { history.back(); return; }
+  if (to === cur) draw(); else location.hash = slug(to);
+});
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ APP, st: Object.fromEntries(Object.keys(S).map((k) => [k, S[k].state])) }));
+const start = (d) => {
+  try { APP.lang = localStorage.getItem('acc-lang') || 'en'; } catch {}
+  if (d?.APP) { APP = d.APP; for (const k in d.st || {}) if (S[k]) S[k].state = d.st[k]; }
+  show();
+};
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
